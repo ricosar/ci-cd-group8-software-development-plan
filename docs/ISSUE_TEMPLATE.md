@@ -8,20 +8,20 @@
 |-------|-------|
 | **Issue ID** | PROJ-101 |
 | **Title** | Changed Date and Time Format |
-| **Type** |  🔧 Enhancement
-| **Priority** | 🟡 Medium 
-| **Status** |  ✅ Done 
+| **Type** |  🔧 Enhancement 
+| **Priority** |🟠 High 
+| **Status** |   Done 
 | **Assignee** | Sarah Rico 
 | **Reporter** | Sarah Rico
-| **Created Date** | 2025-11-29 
-| **Due Date** | 2025-11-30 
+| **Created Date** | 2025-12-02
+| **Due Date** | 2025-12-02
 
 ---
 
 ## Description
 
 ### Summary
-> The date and time format was inconsistent and prone to errors in processing appointments. It would show an error page if the date or time was set incorrectly, as it required a different format. The format for those inputs has now been changed on the index.html to reduce the chances of misinterpretation. I set their type as 'date' and 'time.'
+> The date and time format was inconsistent and prone to errors in processing appointments. It would show an error page if the date or time was set incorrectly, as it required a different format. The format for those inputs has now been changed on the index.html to reduce the chances of misinterpretation. I set their type as 'date' and 'time.' 
 
 ### For Bugs: Steps to Reproduce
 1. Open application and start filling in information for the appointment.
@@ -29,50 +29,50 @@
 3. Press submit and it will take you to a whitepage error. It crashes the application.
 
 ### Expected Behavior
-> Notice the API key and reduce security audit time to 4 minutes
+> The date and time fields should now be consistently formatted as YYYY-MM-DD for the date and HH:MM for the time. The inputs will now automatically validate based on these formats.
 
 ### Actual Behavior
-> Takes 30 minutes to finish the security audit
+> The previous format led to crashes if the user did not input the date and time in the correct format (YYYY-MM-DD and HH:MM). Without validation, the user would see an error page when submitting.
 
 ### For Features: User Story
-> As a [type of user], I want to add the API key so that it would take less time to go through the security audit.
+> As a user, I want to input the appointment date and time using a consistent format (YYYY-MM-DD for date and HH:MM for time) so that I can avoid errors and crashes during an appointment submission.
 
 ---
 
 ## Technical Details
 
 ### Affected Components
-- [ ] Frontend
+- [x] Frontend
 - [ ] Backend API
 - [ ] Database
 - [ ] Docker/Deployment
-- [1] CI/CD Pipeline
+- [ ] CI/CD Pipeline
 
 ### Error Messages/Logs
 ```
-[Paste any relevant error messages here]
+WhitePage Error: goes to another screen and shows this error when the data has the wrong format.
 ```
 
 ---
 
 ## Acceptance Criteria
 
-- [ ] Criterion 1: [Specific, measurable outcome]
-- [ ] Criterion 2: [Specific, measurable outcome]
-- [ ] Criterion 3: [Specific, measurable outcome]
+- [ ] Criterion 1: Date field is now restricted to the format YYYY-MM-DD and time field to HH:MM.
+- [ ] Criterion 2: The application does not crash when users input dates or times in the specified format!
+- [ ] Criterion 3: The system now blocks users from using the wrong format. 
 
 ---
 
 ## Resolution
 
 ### Solution Implemented
-> [Description of how the issue was resolved]
+> The date and time fields were changed to use HTML5 input types (date and time) to for proper formatting. This change ensures that the user inputs the date and time in the correct formats (YYYY-MM-DD and HH:MM). This reduces the chance of application crashes.
 
 ### Pull Request(s)
-- PR #___: [Title]
+- PR #1: Fixed Date and Time Format Validation
 
 ### Resolution Date
-[YYYY-MM-DD]
+[2025-12-02]
 
 ---
 
@@ -81,21 +81,24 @@
 ## 🐛 Bug Report (Short Form)
 
 ```
-**Bug:** [One line description]
-**Steps:** 1. ... 2. ... 3. ...
-**Expected:** [What should happen]
-**Actual:** [What happens]
-**Severity:** Critical / High / Medium / Low
+**Bug:** Incorrect date and time format causes application crash.
+**Steps:** 
+1. Open the application and start filling in information for the appointment.
+2. Enter the wrong format for the date (not `YYYY-MM-DD`) or time (not `HH:MM`).
+3. Submit the form.
+**Expected:** The application should process the date and time input correctly or block incorrect formats.
+**Actual:** The application crashes and redirects to a white page error.
+**Severity:** High
 ```
 
 ## ✨ Feature Request (Short Form)
 
 ```
-**Feature:** [One line description]
-**User Story:** As a [user], I want [goal] so that [benefit]
+**Feature:**  Add date and time format validation to the appointment form.
+**User Story:** As a user, I want the date and time input fields to accept only the `YYYY-MM-DD` date format and the `HH:MM` format so that I can avoid errors and prevent the application from crashing.
 **Acceptance Criteria:**
-- [ ] ...
-- [ ] ...
+- [ ] Date field must accept only `YYYY-MM-DD` format.
+- [ ] Time field must accept only `HH:MM` format.
 ```
 
 ---
