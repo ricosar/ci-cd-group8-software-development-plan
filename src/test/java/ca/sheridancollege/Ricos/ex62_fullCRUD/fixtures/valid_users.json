@@ -1,0 +1,26 @@
+{
+  "validAppointments": [
+    {
+      "id": 0,
+      "description": "Standard valid appointment",
+      "data": {
+        "email": "test@example.com",
+        "firstName": "Test User",
+        "appointmentDate": "2025-12-01",
+        "appointmentTime": "10:00"
+      },
+      "expected": "success"
+    },
+    {
+      "id": 1,
+      "description": "Appointment with minimum required fields",
+      "data": {
+        "email": "min@example.com",
+        "firstName": "Min User",
+        "appointmentDate": "2025-12-02",
+        "appointmentTime": "14:00"
+      },
+      "expected": "success"
+    }
+  ]
+}

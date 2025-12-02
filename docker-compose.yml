@@ -94,7 +94,7 @@ networks:
     driver: bridge
 
 # ==========================================
-# OPTIONAL: DATABASE SERVICES
+# OPTIONAL: DATABASE SERVICES (did not do this as we have an in-memory database)
 # ==========================================
 # Uncomment and configure if your app needs a databases
 #

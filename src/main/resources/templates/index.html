@@ -39,17 +39,22 @@
             margin: 0 auto;
         }
 
-        input[type="text"] {
+        .form-group {
+            margin-bottom: 24px; 
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="time"] {
             width: 100%;
-            padding: 8px;
-            margin: 8px 0;
+            padding: 10px;
             box-sizing: border-box;
         }
 
         input[type="submit"] {
             background-color: #333;
             color: white;
-            padding: 10px 15px;
+            padding: 12px 20px;
             border: none;
             cursor: pointer;
         }
@@ -61,6 +66,7 @@
 </head>
 <body>
     <h1>Appointment Information</h1>
+
     <table th:if="${appointmentList != null AND appointmentList != ''}">
         <tr>
             <th>Student Name</th>
@@ -79,20 +85,29 @@
             <td><a th:href="@{/deleteAppointmentById/}+${s.appointmentId}">Delete</a></td>
         </tr>
     </table>
+
     <br><hr><br>
-    <form method="post" action="" th:action="@{/insertAppointment}" th:object="${appointment}">
-		
+
+    <form method="post" th:action="@{/insertAppointment}" th:object="${appointment}">
         <input type="hidden" name="appointmentId" th:field="*{appointmentId}" />
-        
-        Student Name: <input type="text" name="firstName" th:field="*{firstName}" /><br>
-        
-        Email: <input type="text" name="email" th:field="*{email}" /><br>
-        
-        Appointment Date: <input type="text" name="appointmentDate" th:field="*{appointmentDate}" /><br>
-        
-        Appointment Time: <input type="text" name="appointmentTime" th:field="*{appointmentTime}" /><br>
-        <input type="submit" value="Go!" /><br>
+
+        <div class="form-group">
+            Student Name: <input type="text" name="firstName" th:field="*{firstName}" />
+        </div>
+
+        <div class="form-group">
+            Email: <input type="text" name="email" th:field="*{email}" />
+        </div>
+
+        <div class="form-group">
+            Appointment Date (YYYY-MM-DD): <input type="text" name="appointmentDate" th:field="*{appointmentDate}" />
+        </div>
+
+        <div class="form-group">
+            Appointment Time (HH:MM): <input type="text" name="appointmentTime" th:field="*{appointmentTime}" />
+        </div>
+
+        <input type="submit" value="Go!" />
     </form>
 </body>
 </html>
-

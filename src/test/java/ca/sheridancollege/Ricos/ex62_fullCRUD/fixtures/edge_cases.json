@@ -1,0 +1,26 @@
+{
+  "edgeCases": [
+    {
+        "id": 0,
+      "description": "Email at maximum length",
+      "data": {
+        "email": "verylongemailaddressthatisatthemaximumlength@example.com",
+        "firstName": "Max Email User",
+        "appointmentDate": "2025-12-04",
+        "appointmentTime": "08:00"
+      },
+      "expected": "success"
+    },
+    {
+        "id": 1,
+      "description": "Name with special characters",
+      "data": {
+        "email": "special@example.com",
+        "firstName": "José O'Brien-Smith",
+        "appointmentDate": "2025-12-05",
+        "appointmentTime": "15:00"
+      },
+      "expected": "success"
+    }
+  ]
+}

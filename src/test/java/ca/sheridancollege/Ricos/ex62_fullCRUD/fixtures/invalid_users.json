@@ -1,0 +1,35 @@
+{
+  "invalidAppointments": [
+    {
+    "id": 0,
+      "description": "Missing email",
+      "data": {
+        "firstName": "No Email User",
+        "appointmentDate": "2025-12-03",
+        "appointmentTime": "09:00"
+      },
+      "expectedError": "Email is required"
+    },
+    {
+    "id": 1,
+      "description": "Invalid email format",
+      "data": {
+        "email": "invalid-email",
+        "firstName": "Bad Email User",
+        "appointmentDate": "2025-12-03",
+        "appointmentTime": "09:00"
+      },
+      "expectedError": "Invalid email format"
+    },
+    {
+    "id": 2,
+      "description": "Missing appointment date",
+      "data": {
+        "email": "missingdate@example.com",
+        "firstName": "Missing Date User",
+        "appointmentTime": "11:00"
+      },
+      "expectedError": "Appointment date is required"
+    }
+  ]
+}
